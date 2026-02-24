@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>SOUL BLOOM — Know Your Inner Self</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0d0816;
+  --bg2:#130d1f;
+  --card:rgba(30,18,50,0.85);
+  --p1:#c084fc;--p2:#a855f7;--p3:#7c3aed;
+  --p4:#e879f9;--p5:#f0abfc;
+  --rose:#fda4af;--rose2:#fb7185;
+  --text:#f5f0ff;--muted:#9d8cbf;
+  --border:rgba(192,132,252,0.18);
+  --glow:rgba(192,132,252,0.35);
+  --glow2:rgba(232,121,249,0.25);
+}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:'Josefin Sans',sans-serif;
+  min-height:100vh;overflow-x:hidden;
+  cursor:default;
+}
+
+/* ═══ BACKGROUND ═══ */
+.bg-layer{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* Deep gradient */
+.bg-gradient{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(124,58,237,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 90%, rgba(168,85,247,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(232,121,249,0.06) 0%, transparent 70%),
+    linear-gradient(160deg, #0d0816 0%, #130d1f 40%, #0f0a1a 100%);
+}
+
+/* Misty veils */
+.veil{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;animation:veil-float ease-in-out infinite;}
+.v1{width:500px;height:500px;background:radial-gradient(circle,rgba(124,58,237,0.12),transparent 70%);top:-100px;left:-100px;animation-duration:25s;}
+.v2{width:400px;height:400px;background:radial-gradient(circle,rgba(232,121,249,0.1),transparent 70%);bottom:-80px;right:-80px;animation-duration:20s;animation-direction:reverse;}
+.v3{width:300px;height:300px;background:radial-gradient(circle,rgba(253,164,175,0.08),transparent 70%);top:40%;left:60%;animation-duration:30s;}
+@keyframes veil-float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-40px) scale(1.08)}66%{transform:translate(-20px,25px) scale(0.95)}}
+
+/* Twinkling stars */
+#stars-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* ═══ FLOWERS ═══ */
+#flowers-layer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.flower{position:absolute;pointer-events:none;animation:flower-drift linear infinite;}
+.flower svg{display:block;}
+@keyframes flower-drift{
+  0%  {transform:translateY(110vh) rotate(0deg) scale(var(--fs));}
+  100%{transform:translateY(-20vh) rotate(var(--fr)) scale(var(--fs));}
+}
+@keyframes flower-sway{
+  0%,100%{margin-left:0}
+  25%{margin-left:30px}
+  75%{margin-left:-30px}
+}
+
+/* ═══ APP ═══ */
+.app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:0 16px 80px;}
+
+/* ═══ HEADER ═══ */
+.header{text-align:center;padding:52px 0 36px;animation:bloom-in 1s ease both;}
+.crown{font-size:28px;display:block;margin-bottom:8px;animation:crown-spin 8s linear infinite;}
+@keyframes crown-spin{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(42px,11vw,88px);
+  font-weight:700;font-style:italic;
+  letter-spacing:4px;
+  background:linear-gradient(135deg,#e879f9 0%,#c084fc 40%,#fda4af 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 30px rgba(192,132,252,0.5));
+  line-height:1;
+}
+.logo-deco{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0 6px;}
+.deco-line{width:50px;height:1px;background:linear-gradient(90deg,transparent,rgba(192,132,252,0.5));}
+.deco-line.r{background:linear-gradient(90deg,rgba(192,132,252,0.5),transparent);}
+.deco-mid{color:var(--p1);font-size:14px;opacity:0.7;}
+.tagline{font-size:10px;letter-spacing:6px;text-transform:uppercase;color:var(--muted);font-weight:300;}
+
+/* ═══ PROGRESS ═══ */
+.progress-wrap{width:100%;max-width:580px;margin-bottom:20px;animation:bloom-in 0.8s 0.15s ease both;}
+.progress-meta{display:flex;justify-content:space-between;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;font-weight:300;}
+.progress-track{height:2px;background:rgba(255,255,255,0.06);border-radius:99px;overflow:hidden;position:relative;}
+.progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--p3),var(--p1),var(--p4));
+  border-radius:99px;
+  transition:width 0.8s cubic-bezier(0.4,0,0.2,1);
+  box-shadow:0 0 12px var(--glow);
+  position:relative;
+}
+.progress-fill::after{
+  content:'';position:absolute;right:0;top:-2px;
+  width:6px;height:6px;border-radius:50%;
+  background:var(--p5);
+  box-shadow:0 0 10px var(--p1),0 0 20px var(--p1);
+  animation:dot-pulse 1.5s ease infinite;
+}
+@keyframes dot-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:0.7}}
+.pdots{display:flex;justify-content:space-between;margin-top:12px;padding:0 2px;}
+.pdot{
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(192,132,252,0.15);
+  transition:all 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  position:relative;
+}
+.pdot.done{
+  background:linear-gradient(135deg,var(--p2),var(--p4));
+  border-color:var(--p1);
+  box-shadow:0 0 8px var(--glow);
+  transform:scale(1.1);
+}
+.pdot.active{
+  background:transparent;border-color:var(--p1);
+  box-shadow:0 0 12px var(--glow);
+  animation:pdot-pulse 1.5s ease infinite;
+  transform:scale(1.2);
+}
+@keyframes pdot-pulse{0%,100%{box-shadow:0 0 8px var(--glow)}50%{box-shadow:0 0 18px var(--glow),0 0 30px var(--glow2)}}
+
+/* ═══ CARD ═══ */
+.card{
+  width:100%;max-width:580px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  box-shadow:0 0 60px rgba(124,58,237,0.12),0 20px 60px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.06);
+  position:relative;
+  overflow:hidden;
+  animation:bloom-in 0.6s 0.25s ease both;
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--p1),var(--p4),transparent);
+  opacity:0.6;
+}
+.card-glow{
+  position:absolute;top:-60px;left:50%;transform:translateX(-50%);
+  width:200px;height:60px;
+  background:radial-gradient(ellipse,rgba(192,132,252,0.15),transparent);
+  pointer-events:none;
+}
+.card-inner{padding:44px 40px 40px;}
+
+/* ═══ QUESTION TEXT ═══ */
+.q-step{
+  font-size:10px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--p1);margin-bottom:18px;font-weight:400;
+  display:flex;align-items:center;gap:10px;
+}
+.q-step::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(192,132,252,0.3),transparent);}
+.q-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(22px,5vw,30px);
+  font-weight:600;line-height:1.3;
+  color:var(--text);margin-bottom:10px;
+  font-style:italic;
+}
+.q-sub{
+  font-size:13px;color:var(--muted);
+  line-height:1.6;margin-bottom:28px;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:15px;
+}
+
+/* ═══ TEXT INPUT ═══ */
+.text-field{
+  width:100%;
+  background:rgba(192,132,252,0.05);
+  border:none;
+  border-bottom:1.5px solid rgba(192,132,252,0.3);
+  padding:16px 4px;
+  font-size:20px;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  color:var(--text);
+  outline:none;display:block;
+  transition:border-color 0.3s,box-shadow 0.3s;
+  -webkit-appearance:none;appearance:none;
+  caret-color:var(--p1);
+  background:transparent;
+}
+.text-field::placeholder{color:rgba(157,140,191,0.5);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;}
+.text-field:focus{border-bottom-color:var(--p1);box-shadow:0 4px 20px rgba(192,132,252,0.1);}
+
+/* ═══ CALENDAR ═══ */
+.cal-trigger{
+  width:100%;background:transparent;
+  border:none;border-bottom:1.5px solid rgba(192,132,252,0.3);
+  padding:16px 4px;
+  display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;transition:border-color 0.3s;user-select:none;
+}
+.cal-trigger:hover,.cal-trigger.open{border-bottom-color:var(--p1);}
+.cal-trigger-text{font-size:20px;font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(157,140,191,0.6);}
+.cal-trigger-text.has-val{color:var(--text);}
+.cal-chevron{color:var(--p1);font-size:11px;transition:transform 0.3s;opacity:0.8;}
+.cal-trigger.open .cal-chevron{transform:rotate(180deg);}
+
+.cal-popup{
+  width:100%;background:rgba(20,12,36,0.97);
+  border:1px solid var(--border);border-top:none;
+  border-radius:0 0 16px 16px;overflow:hidden;
+  animation:cal-bloom 0.3s cubic-bezier(0.34,1.2,0.64,1) both;
+  backdrop-filter:blur(20px);
+}
+@keyframes cal-bloom{from{opacity:0;transform:scaleY(0.85)}to{opacity:1;transform:scaleY(1)}}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border);}
+.cal-nav-btn{
+  width:30px;height:30px;background:transparent;
+  border:1px solid var(--border);border-radius:50%;
+  color:var(--muted);font-size:14px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;
+}
+.cal-nav-btn:hover{border-color:var(--p1);color:var(--p1);box-shadow:0 0 10px var(--glow);}
+.cal-nav-title{display:flex;gap:4px;}
+.cal-nav-mo,.cal-nav-yr{
+  font-size:14px;font-weight:400;
+  padding:4px 10px;border-radius:20px;cursor:pointer;
+  border:1px solid transparent;color:var(--text);
+  transition:all 0.2s;font-family:'Josefin Sans',sans-serif;
+}
+.cal-nav-mo:hover,.cal-nav-yr:hover{border-color:var(--border);color:var(--p1);}
+.cal-nav-mo.on,.cal-nav-yr.on{border-color:var(--p1);color:var(--p1);background:rgba(192,132,252,0.08);}
+.cal-sel-wrap{display:flex;border-bottom:1px solid var(--border);}
+.cal-sel-col{flex:1;max-height:200px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--p2) transparent;}
+.cal-sel-col:first-child{border-right:1px solid var(--border);}
+.cal-sel-item{padding:10px 0;text-align:center;font-size:13px;color:var(--muted);cursor:pointer;transition:all 0.15s;}
+.cal-sel-item:hover{background:rgba(192,132,252,0.08);color:var(--text);}
+.cal-sel-item.cur{color:var(--p1);font-weight:600;background:rgba(192,132,252,0.1);}
+.cal-grid{padding:14px;}
+.cal-wdays{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:8px;}
+.cal-wday{text-align:center;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:2px 0;font-weight:300;}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.cal-day{
+  aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+  font-size:13px;cursor:pointer;color:var(--muted);
+  border-radius:50%;border:1px solid transparent;transition:all 0.15s;
+}
+.cal-day:hover:not(.emp):not(.dis){background:rgba(192,132,252,0.15);color:var(--text);border-color:rgba(192,132,252,0.3);}
+.cal-day.tod{color:var(--rose);border-color:rgba(253,164,175,0.4);}
+.cal-day.sel{
+  background:linear-gradient(135deg,var(--p2),var(--p4));
+  color:#fff!important;font-weight:600;
+  border-color:transparent;
+  box-shadow:0 2px 12px var(--glow);
+  animation:day-bloom 0.25s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes day-bloom{from{transform:scale(0.5)}to{transform:scale(1)}}
+.cal-day.emp,.cal-day.dis{pointer-events:none;opacity:0.15;}
+.cal-days.sl{animation:slide-l 0.22s ease both;}
+.cal-days.sr{animation:slide-r 0.22s ease both;}
+@keyframes slide-l{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes slide-r{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+
+/* ═══ CHOICES ═══ */
+.choices{display:flex;flex-direction:column;gap:10px;}
+.choice{
+  display:flex;align-items:center;gap:14px;
+  padding:15px 18px;
+  border:1px solid rgba(192,132,252,0.1);
+  border-radius:50px;
+  cursor:pointer;
+  transition:all 0.25s cubic-bezier(0.34,1.2,0.64,1);
+  background:rgba(192,132,252,0.03);
+  position:relative;overflow:hidden;
+}
+.choice::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(192,132,252,0.12),rgba(232,121,249,0.08));
+  opacity:0;border-radius:50px;
+  transition:opacity 0.25s;
+}
+.choice:hover{
+  border-color:rgba(192,132,252,0.35);
+  transform:translateX(6px) scale(1.01);
+  box-shadow:0 4px 20px rgba(192,132,252,0.12);
+}
+.choice:hover::before{opacity:1;}
+.choice.sel{
+  border-color:var(--p1);
+  background:rgba(192,132,252,0.08);
+  transform:translateX(6px);
+  box-shadow:0 4px 24px rgba(192,132,252,0.2);
+}
+.choice.sel::before{opacity:1;}
+.choice-radio{
+  width:20px;height:20px;border-radius:50%;
+  border:1.5px solid rgba(192,132,252,0.35);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  transition:all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  position:relative;z-index:1;
+}
+.choice.sel .choice-radio{
+  border-color:var(--p1);
+  background:linear-gradient(135deg,var(--p2),var(--p4));
+  box-shadow:0 0 10px var(--glow);
+  animation:radio-pop 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes radio-pop{from{transform:scale(0.4)}to{transform:scale(1)}}
+.choice.sel .choice-radio::after{content:'';width:6px;height:6px;border-radius:50%;background:#fff;}
+.choice-text{font-size:14px;color:var(--muted);transition:color 0.2s;position:relative;z-index:1;line-height:1.4;font-family:'Josefin Sans',sans-serif;font-weight:300;}
+.choice.sel .choice-text,.choice:hover .choice-text{color:var(--text);}
+
+/* ═══ BUTTONS ═══ */
+.btn-row{display:flex;gap:12px;margin-top:32px;}
+.btn{
+  flex:1;padding:15px 24px;border-radius:50px;
+  font-family:'Josefin Sans',sans-serif;
+  font-size:12px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;
+  cursor:pointer;border:none;
+  transition:all 0.3s cubic-bezier(0.34,1.2,0.64,1);
+  position:relative;overflow:hidden;
+}
+.btn::after{
+  content:'';position:absolute;inset:0;border-radius:50px;
+  background:linear-gradient(135deg,transparent 30%,rgba(255,255,255,0.15) 50%,transparent 70%);
+  transform:translateX(-100%);transition:transform 0.5s;
+}
+.btn:hover::after{transform:translateX(100%);}
+
+.btn-back{
+  background:transparent;
+  border:1px solid rgba(192,132,252,0.2);
+  color:var(--muted);
+  flex:0 0 auto;padding:15px 22px;
+}
+.btn-back:hover{border-color:var(--p1);color:var(--p1);box-shadow:0 0 15px rgba(192,132,252,0.15);transform:scale(1.03);}
+
+.btn-next{
+  background:linear-gradient(135deg,var(--p3),var(--p2),var(--p4));
+  background-size:200% 200%;
+  color:#fff;
+  box-shadow:0 6px 24px rgba(124,58,237,0.35);
+  animation:btn-shimmer 4s ease infinite;
+}
+@keyframes btn-shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.btn-next:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 10px 32px rgba(124,58,237,0.5);}
+.btn-next:active{transform:translateY(0) scale(0.98);}
+
+.btn-generate{
+  background:linear-gradient(135deg,var(--p4),var(--p1),var(--rose));
+  background-size:200% 200%;
+  color:#fff;font-size:11px;letter-spacing:4px;
+  box-shadow:0 6px 28px rgba(192,132,252,0.4);
+  animation:btn-shimmer 3s ease infinite;
+}
+.btn-generate:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 12px 36px rgba(192,132,252,0.55);}
+.btn-generate:active{transform:translateY(0) scale(0.98);}
+
+.err{font-size:12px;color:var(--rose2);letter-spacing:1px;margin-top:10px;display:none;font-family:'Josefin Sans',sans-serif;}
+.err.show{display:block;}
+
+/* ═══ LOADING ═══ */
+.loading-wrap{display:none;flex-direction:column;align-items:center;padding:64px 40px;gap:28px;text-align:center;}
+.loading-wrap.show{display:flex;}
+.bloom-loader{width:80px;height:80px;position:relative;}
+.bl-ring{position:absolute;border-radius:50%;border:1.5px solid transparent;animation:spin linear infinite;}
+.bl1{inset:0;border-top-color:var(--p1);animation-duration:1.4s;}
+.bl2{inset:10px;border-right-color:var(--p4);animation-duration:1s;animation-direction:reverse;}
+.bl3{inset:22px;border-bottom-color:var(--rose);animation-duration:1.8s;}
+.bl4{inset:32px;border-left-color:var(--p5);animation-duration:0.8s;animation-direction:reverse;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bloom-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:16px;animation:center-pulse 2s ease infinite;}
+@keyframes center-pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.3)}}
+.load-text{font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;color:var(--p1);letter-spacing:2px;animation:flicker 2.5s ease infinite;}
+@keyframes flicker{0%,100%{opacity:1}50%{opacity:0.45}}
+.load-sub{font-size:11px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;font-weight:300;}
+
+/* ═══ RESULT ═══ */
+.result-wrap{display:none;width:100%;max-width:580px;margin-top:10px;}
+.result-wrap.show{display:block;}
+
+.result-top{
+  background:rgba(20,12,40,0.9);
+  border:1px solid var(--border);border-radius:20px 20px 0 0;
+  padding:52px 40px 44px;text-align:center;position:relative;overflow:hidden;
+  backdrop-filter:blur(24px);
+}
+.result-top::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--p1),var(--p4),transparent);}
+.result-top::after{
+  content:'';position:absolute;top:-40px;left:50%;transform:translateX(-50%);
+  width:200px;height:80px;
+  background:radial-gradient(ellipse,rgba(192,132,252,0.2),transparent);
+  pointer-events:none;
+}
+.arch-label{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;font-weight:300;}
+.arch-icon{font-size:56px;display:block;margin-bottom:18px;animation:icon-float 4s ease-in-out infinite;}
+@keyframes icon-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.arch-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,7vw,52px);
+  font-weight:700;font-style:italic;
+  background:linear-gradient(135deg,#e879f9,#c084fc,#fda4af);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 20px rgba(192,132,252,0.4));
+  letter-spacing:2px;margin-bottom:14px;
+}
+.arch-tag{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--muted);font-style:italic;line-height:1.6;max-width:400px;margin:0 auto;}
+
+.result-body{
+  background:rgba(18,10,32,0.9);border:1px solid var(--border);
+  border-top:none;border-radius:0 0 20px 20px;padding:36px 40px;
+  backdrop-filter:blur(24px);
+}
+.section-label{
+  font-size:10px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--p1);margin-bottom:20px;font-weight:400;
+  display:flex;align-items:center;gap:12px;
+}
+.section-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(192,132,252,0.25),transparent);}
+.trait-item{margin-bottom:16px;}
+.trait-header{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:7px;letter-spacing:2px;text-transform:uppercase;font-weight:300;}
+.trait-track{height:3px;background:rgba(255,255,255,0.05);border-radius:99px;overflow:hidden;}
+.trait-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--p3),var(--p1),var(--p4));width:0;transition:width 1.5s cubic-bezier(0.4,0,0.2,1) 0.5s;box-shadow:0 0 8px var(--glow);}
+
+.insight-grid{display:flex;flex-direction:column;gap:12px;margin-top:28px;}
+.insight{
+  border:1px solid rgba(192,132,252,0.12);
+  border-left:2px solid var(--p1);
+  border-radius:0 12px 12px 0;
+  padding:18px 20px;
+  background:rgba(192,132,252,0.04);
+  transition:transform 0.3s;
+}
+.insight:hover{transform:translateX(4px);}
+.insight h4{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--p4);margin-bottom:8px;font-weight:400;}
+.insight p{font-size:14px;color:var(--muted);line-height:1.75;font-family:'Cormorant Garamond',serif;font-size:16px;}
+
+.btn-restart{
+  width:100%;margin-top:24px;padding:15px;
+  background:transparent;border:1px solid rgba(192,132,252,0.2);
+  border-radius:50px;
+  font-family:'Josefin Sans',sans-serif;font-size:11px;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--muted);cursor:pointer;transition:all 0.3s;
+}
+.btn-restart:hover{border-color:var(--p1);color:var(--p1);box-shadow:0 0 20px rgba(192,132,252,0.15);}
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes bloom-in{from{opacity:0;transform:translateY(22px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+@media(max-width:480px){
+  .card-inner{padding:30px 22px 26px;}
+  .result-top{padding:38px 22px 30px;}
+  .result-body{padding:26px 22px;}
+  .btn-row{flex-direction:column;}
+  .btn-back{order:2;}
+  .logo{font-size:clamp(36px,11vw,60px);}
+}
+</style>
+</head>
+<body>
+
+<!-- Background layers -->
+<div class="bg-gradient"></div>
+<div class="veil v1"></div>
+<div class="veil v2"></div>
+<div class="veil v3"></div>
+<canvas id="stars-canvas"></canvas>
+<div id="flowers-layer"></div>
+
+<div class="app">
+  <div class="header">
+    <span class="crown">✿</span>
+    <div class="logo">Soul Bloom</div>
+    <div class="logo-deco">
+      <div class="deco-line"></div>
+      <span class="deco-mid">❧</span>
+      <div class="deco-line r"></div>
+    </div>
+    <div class="tagline">Discover Your Psychological Inner Self</div>
+  </div>
+
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-meta">
+      <span id="progLabel">Step 1 of 7</span>
+      <span id="progPct">14%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progFill" style="width:14%"></div>
+    </div>
+    <div class="pdots" id="progDots"></div>
+  </div>
+
+  <div class="card" id="qCard">
+    <div class="card-glow"></div>
+
+    <div class="loading-wrap" id="loadWrap">
+      <div class="bloom-loader">
+        <div class="bl-ring bl1"></div>
+        <div class="bl-ring bl2"></div>
+        <div class="bl-ring bl3"></div>
+        <div class="bl-ring bl4"></div>
+        <span class="bloom-center">✿</span>
+      </div>
+      <div class="load-text">Reading Your Soul</div>
+      <div class="load-sub">Weaving Your Inner Portrait</div>
+    </div>
+
+    <div class="card-inner" id="qContent">
+      <div class="q-step"  id="qStep">01 — Identity</div>
+      <div class="q-title" id="qTitle">What is your full name?</div>
+      <div class="q-sub"   id="qSub">This anchors your reading to your personal essence.</div>
+      <div id="inputZone"></div>
+      <div class="err" id="errMsg">✦ This field is required to continue</div>
+      <div class="btn-row">
+        <button class="btn btn-back" id="btnBack" onclick="goBack()">← Back</button>
+        <button class="btn btn-next" id="btnNext" onclick="goNext()">Continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-wrap" id="resultWrap">
+    <div class="result-top">
+      <div class="arch-label">✦ Your Soul Archetype ✦</div>
+      <span class="arch-icon" id="rIcon">✿</span>
+      <div class="arch-name" id="rName">—</div>
+      <div class="arch-tag"  id="rTag">—</div>
+    </div>
+    <div class="result-body">
+      <div class="section-label">Personality Spectrum</div>
+      <div id="traitBars"></div>
+      <div class="insight-grid" id="insights"></div>
+      <button class="btn-restart" onclick="restart()">✿ Begin Again</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════
+   EmailJS
+══════════════════════════════════════ */
+emailjs.init("E9kjKj9-qQ7YiKPW3");
+const SVC="service_wkkrfun",TMPL="template_4v210rn";
+
+/* ══════════════════════════════════════
+   Stars Canvas
+══════════════════════════════════════ */
+(function(){
+  const c=document.getElementById('stars-canvas'),x=c.getContext('2d');
+  function rs(){c.width=innerWidth;c.height=innerHeight;}rs();
+  window.addEventListener('resize',rs);
+  const stars=Array.from({length:120},()=>({
+    x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+    r:Math.random()*1+0.2,
+    op:Math.random()*0.6+0.1,
+    sp:Math.random()*0.8+0.3,
+    phase:Math.random()*Math.PI*2
+  }));
+  let t=0;
+  (function loop(){
+    t+=0.008;
+    x.clearRect(0,0,c.width,c.height);
+    stars.forEach(s=>{
+      const o=s.op*(0.5+0.5*Math.sin(t*s.sp+s.phase));
+      x.beginPath();x.arc(s.x,s.y,s.r,0,Math.PI*2);
+      x.fillStyle=`rgba(240,171,252,${o})`;x.fill();
+    });
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ══════════════════════════════════════
+   Animated Flowers
+══════════════════════════════════════ */
+(function(){
+  const layer=document.getElementById('flowers-layer');
+  // SVG petals: rose, sakura, daisy, tulip styles
+  const shapes=[
+    // 5-petal flower
+    (c,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(20,20)">
+        ${[0,72,144,216,288].map(a=>`<ellipse rx="5" ry="9" fill="${c}" opacity="0.7" transform="rotate(${a}) translate(0,-9)"/>`).join('')}
+        <circle r="4" fill="${c}" opacity="0.9"/>
+      </g></svg>`,
+    // 6-petal bloom
+    (c,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(20,20)">
+        ${[0,60,120,180,240,300].map(a=>`<ellipse rx="4" ry="8" fill="${c}" opacity="0.65" transform="rotate(${a}) translate(0,-8)"/>`).join('')}
+        <circle r="3" fill="white" opacity="0.8"/>
+      </g></svg>`,
+    // Small daisy
+    (c,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(15,15)">
+        ${[0,45,90,135,180,225,270,315].map(a=>`<ellipse rx="2.5" ry="6" fill="${c}" opacity="0.6" transform="rotate(${a}) translate(0,-6)"/>`).join('')}
+        <circle r="4" fill="${c}" opacity="1"/>
+      </g></svg>`,
+    // Heart petal
+    (c,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 32 C10 24 4 18 4 12 C4 7 8 4 12 4 C15 4 18 6 20 8 C22 6 25 4 28 4 C32 4 36 7 36 12 C36 18 30 24 20 32Z" fill="${c}" opacity="0.55"/>
+      </svg>`,
+  ];
+
+  const colors=[
+    'rgba(192,132,252,1)',
+    'rgba(232,121,249,1)',
+    'rgba(253,164,175,1)',
+    'rgba(167,139,250,1)',
+    'rgba(240,171,252,1)',
+    'rgba(251,113,133,0.85)',
+    'rgba(216,180,254,0.9)',
+  ];
+
+  function spawn(){
+    const fl=document.createElement('div');
+    fl.className='flower';
+    const size=Math.random()*22+10;
+    const col=colors[Math.floor(Math.random()*colors.length)];
+    const shapeIdx=Math.floor(Math.random()*shapes.length);
+    const dur=Math.random()*18+14;
+    const delay=Math.random()*-20;
+    const startX=Math.random()*100;
+    const rotDeg=(Math.random()-0.5)*720;
+    const scale=Math.random()*0.5+0.3;
+
+    fl.style.cssText=`left:${startX}%;bottom:-60px;--fs:${scale};--fr:${rotDeg}deg;animation-duration:${dur}s;animation-delay:${delay}s;`;
+    fl.style.animation=`flower-drift ${dur}s linear ${delay}s infinite`;
+
+    // Add gentle sway
+    fl.style.animation=`flower-drift ${dur}s linear ${delay}s infinite, flower-sway ${Math.random()*4+3}s ease-in-out ${Math.random()*-3}s infinite`;
+
+    fl.innerHTML=shapes[shapeIdx](col,size);
+    layer.appendChild(fl);
+  }
+
+  // Create 35 flowers
+  for(let i=0;i<35;i++) spawn();
+})();
+
+/* ══════════════════════════════════════
+   Question Bank (50 questions)
+══════════════════════════════════════ */
+const BANK=[
+  {t:'When you feel most alive, where are you?',s:'The environment you crave reveals your core energy source.',opts:[{v:'A',l:'🌊 By water — oceans, rivers, rain'},{v:'B',l:'🏔️ In high places — mountains, sky'},{v:'C',l:'🌆 In the city — energy and crowds'},{v:'D',l:'🌲 In nature — forests, earth, silence'},{v:'E',l:'🏠 In my own space — alone, creating'}]},
+  {t:'What do you fear others will discover about you?',s:'Your shadow reveals the architecture beneath the surface.',opts:[{v:'A',l:'🎭 That I am secretly ordinary'},{v:'B',l:'🔒 That I feel deeply but hide it'},{v:'C',l:'💭 That I overthink everything'},{v:'D',l:'🌀 That I do not know who I am'},{v:'E',l:'⚡ That I want too much, too fast'}]},
+  {t:'In your ideal future, what did you sacrifice to get there?',s:'What you surrender reveals what you truly value.',opts:[{v:'A',l:'🕊️ Comfort and security'},{v:'B',l:'👥 Belonging and approval'},{v:'C',l:'⏳ Time and ease'},{v:'D',l:'💰 Wealth and status'},{v:'E',l:'🤝 A relationship or person'}]},
+  {t:'Which word describes how you move through the world?',s:'Your natural rhythm is your psychological signature.',opts:[{v:'A',l:'🌊 Flowing — I adapt and merge'},{v:'B',l:'🔥 Blazing — fast and bold'},{v:'C',l:'🌿 Rooted — slow and deliberate'},{v:'D',l:'💨 Drifting — I follow what calls me'},{v:'E',l:'⚡ Striking — precise and purposeful'}]},
+  {t:'When facing a hard decision, what do you trust first?',s:'Your decision compass is your psychological fingerprint.',opts:[{v:'A',l:'❤️ My gut feeling'},{v:'B',l:'🧠 Cold logic and data'},{v:'C',l:'👁️ What I have seen others do'},{v:'D',l:'🌙 Dreams and intuition'},{v:'E',l:'📖 Principles I was raised with'}]},
+  {t:'Which season matches your emotional landscape?',s:'Seasons mirror inner states with startling accuracy.',opts:[{v:'A',l:'❄️ Winter — quiet, still, inward'},{v:'B',l:'🌸 Spring — hopeful, tender, new'},{v:'C',l:'☀️ Summer — bold, expressive, full'},{v:'D',l:'🍂 Autumn — reflective, releasing'},{v:'E',l:'🌩️ Storm season — charged, unpredictable'}]},
+  {t:'How do you behave when no one is watching?',s:'The private self is always the truest self.',opts:[{v:'A',l:'🎵 I sing, dance or talk to myself'},{v:'B',l:'📚 I read, learn or plan obsessively'},{v:'C',l:'😴 I finally exhale and do nothing'},{v:'D',l:'🎨 I create — anything, always'},{v:'E',l:'🪞 I reflect on everything that happened'}]},
+  {t:'What kind of pain shaped you the most?',s:'Our wounds are our most honest teachers.',opts:[{v:'A',l:'💔 Loss — of someone or something beloved'},{v:'B',l:'🚪 Rejection — not being chosen or seen'},{v:'C',l:'🔇 Silence — not being heard or understood'},{v:'D',l:'⛓️ Constraint — not being free to be myself'},{v:'E',l:'😶 Betrayal — by someone I deeply trusted'}]},
+  {t:'What do people always come to you for?',s:'What others need from you reveals your core gift.',opts:[{v:'A',l:'🧭 Advice and direction'},{v:'B',l:'🤗 Comfort and emotional support'},{v:'C',l:'💡 Creative ideas and solutions'},{v:'D',l:'😂 Humor and lightness'},{v:'E',l:'📋 Help getting things done'}]},
+  {t:'Which animal best represents your inner nature?',s:'Ancient archetypes still live in us.',opts:[{v:'A',l:'🦅 Eagle — vision, freedom, perspective'},{v:'B',l:'🐺 Wolf — loyal, wild, pack-oriented'},{v:'C',l:'🦁 Lion — commanding, protective, proud'},{v:'D',l:'🦊 Fox — clever, adaptive, curious'},{v:'E',l:'🐬 Dolphin — playful, intelligent, communal'}]},
+  {t:'How do you recharge after exhaustion?',s:'Recovery patterns reveal your true energy source.',opts:[{v:'A',l:'🧘 Alone in complete silence'},{v:'B',l:'🎉 Surrounded by people and laughter'},{v:'C',l:'🌿 In nature, away from screens'},{v:'D',l:'🎮 Immersed in entertainment or fiction'},{v:'E',l:'🛁 A ritual — bath, food, routine'}]},
+  {t:'What is your relationship with time?',s:'Time perception shapes our deepest psychology.',opts:[{v:'A',l:'⏳ I am always running out of it'},{v:'B',l:'🌀 I lose track of it completely'},{v:'C',l:'📅 I control it with precision'},{v:'D',l:'🌊 I flow with it — no resistance'},{v:'E',l:'🔁 I feel stuck in repeating patterns'}]},
+  {t:'Which superpower would you choose?',s:'Desired power reveals what you feel is missing.',opts:[{v:'A',l:'🔮 Reading minds — knowing what is real'},{v:'B',l:'🕊️ Invisibility — freedom from judgment'},{v:'C',l:'⏱️ Time travel — fixing past or future'},{v:'D',l:'✨ Healing — fixing people and things'},{v:'E',l:'🚀 Flying — total freedom and elevation'}]},
+  {t:'When you imagine your ideal home, what does it feel like?',s:'Home is an external projection of the internal world.',opts:[{v:'A',l:'🏰 Grand, dramatic, full of history'},{v:'B',l:'🌿 Minimal, calm, surrounded by nature'},{v:'C',l:'🏙️ High up in a city with a view'},{v:'D',l:'🛖 Cozy, warm, hidden from the world'},{v:'E',l:'🌍 Mobile — always changing location'}]},
+  {t:'If your life were a film genre, what would it be?',s:'The narrative frame reveals the inner myth.',opts:[{v:'A',l:'🌌 Epic sci-fi — vast stakes, unknown worlds'},{v:'B',l:'🕵️ Thriller — tension, secrets, revelation'},{v:'C',l:'❤️ Romance — deep feeling and connection'},{v:'D',l:'🧗 Adventure — discovery, risk, transformation'},{v:'E',l:'🎭 Drama — complex characters, hard truths'}]},
+  {t:'How do you handle someone who wrongs you?',s:'Conflict response is your psychological signature.',opts:[{v:'A',l:'🔥 I confront them directly — now'},{v:'B',l:'🧊 I go cold and distant without a word'},{v:'C',l:'💬 I talk it through — I need closure'},{v:'D',l:'📝 I process alone, then decide'},{v:'E',l:'🕊️ I forgive quickly — anger costs me'}]},
+  {t:'What do you think about right before you fall asleep?',s:'The threshold of sleep reveals unconscious priority.',opts:[{v:'A',l:'😟 Things I said or did wrong today'},{v:'B',l:'🔮 Future scenarios I am building'},{v:'C',l:'❤️ Someone I love or miss deeply'},{v:'D',l:'🌌 Abstract ideas and deep questions'},{v:'E',l:'😴 Nothing — I drop off instantly'}]},
+  {t:'What is your most dominant emotional frequency?',s:'Your baseline emotion colors all experience.',opts:[{v:'A',l:'💛 Curiosity — always wondering why'},{v:'B',l:'🔵 Melancholy — a beautiful useful ache'},{v:'C',l:'🔴 Passion — everything feels intense'},{v:'D',l:'🟢 Calm — steady, even, unshaken'},{v:'E',l:'🟠 Restlessness — always seeking more'}]},
+  {t:'What role do you usually play in a group?',s:'Social role reveals psychological function.',opts:[{v:'A',l:'👑 The leader — I set the direction'},{v:'B',l:'🧠 The strategist — I see the big picture'},{v:'C',l:'🤗 The connector — I hold people together'},{v:'D',l:'🎨 The creator — I generate the ideas'},{v:'E',l:'⚙️ The executor — I make things happen'}]},
+  {t:'What kind of art speaks to your soul most deeply?',s:'Aesthetic resonance is the psyche speaking in code.',opts:[{v:'A',l:'🎵 Music — especially live or emotional'},{v:'B',l:'📚 Literature — words that rearrange you'},{v:'C',l:'🎨 Visual art — paintings, photography'},{v:'D',l:'🎬 Film — stories that make you feel seen'},{v:'E',l:'🕺 Dance — embodied pure expression'}]},
+  {t:'How do you feel about your childhood?',s:'Our origin story shapes every chapter that follows.',opts:[{v:'A',l:'💛 Warm — I would return there if I could'},{v:'B',l:'💔 Painful — it left marks I still carry'},{v:'C',l:'🌫️ Blurry — I have forgotten most of it'},{v:'D',l:'🔥 Formative — it made me who I am'},{v:'E',l:'📖 Complex — beautiful and hard at once'}]},
+  {t:'When you meet someone new, what do you notice first?',s:'First perception reveals what you value most.',opts:[{v:'A',l:'👁️ Their eyes and what hides behind them'},{v:'B',l:'🗣️ How they speak — rhythm and word choice'},{v:'C',l:'🌡️ The energy they carry in the room'},{v:'D',l:'👗 How they present themselves visually'},{v:'E',l:'🤝 How they treat others, not just me'}]},
+  {t:'Which element do you most identify with?',s:'Classical elements map directly to personality archetypes.',opts:[{v:'A',l:'🔥 Fire — transformative, consuming, vital'},{v:'B',l:'🌊 Water — deep, adaptive, feeling'},{v:'C',l:'🌬️ Air — intellectual, free, invisible'},{v:'D',l:'🌍 Earth — solid, nurturing, enduring'},{v:'E',l:'⚡ Lightning — sudden, brilliant, rare'}]},
+  {t:'What is your relationship with solitude?',s:'How we are alone is how we truly are.',opts:[{v:'A',l:'🫶 I crave it — it restores everything'},{v:'B',l:'😰 It unsettles me — I need people near'},{v:'C',l:'⚖️ I need the balance of both equally'},{v:'D',l:'🧩 I use it to solve what others cannot see'},{v:'E',l:'🎭 I am different alone than with others'}]},
+  {t:'What do you think is your greatest personal flaw?',s:'Honest self-assessment marks a mature psyche.',opts:[{v:'A',l:'⏰ I procrastinate on things that matter'},{v:'B',l:'🔒 I close off when I should open up'},{v:'C',l:'🌪️ I overthink until I am paralyzed'},{v:'D',l:'🎯 I chase too many things at once'},{v:'E',l:'🪞 I am too hard on myself'}]},
+  {t:'How do you feel about the concept of destiny?',s:'Belief in fate reflects deep psychological structure.',opts:[{v:'A',l:'🌌 I believe everything is already written'},{v:'B',l:'🔨 I forge my own path — fate is made'},{v:'C',l:'🌊 There is a flow — I try to align with it'},{v:'D',l:'🎲 It is random — but patterns emerge'},{v:'E',l:'🤝 It is co-created — me plus the universe'}]},
+  {t:'What do you value most in a close relationship?',s:'Relational values mirror the deepest self.',opts:[{v:'A',l:'🔓 Honesty — even when it stings'},{v:'B',l:'🛡️ Loyalty — through everything, always'},{v:'C',l:'🌱 Growth — we push each other forward'},{v:'D',l:'🎭 Understanding — being truly seen'},{v:'E',l:'🎉 Joy — we make each other light'}]},
+  {t:'What legacy do you most want to leave behind?',s:'Legacy desire reveals current identity at its core.',opts:[{v:'A',l:'💡 Ideas that changed how people think'},{v:'B',l:'❤️ Love — people who felt truly cared for'},{v:'C',l:'🏗️ Something I built that outlasts me'},{v:'D',l:'🌱 A better world in some small way'},{v:'E',l:'📖 A story worth telling and retelling'}]},
+  {t:'How do you typically respond to failure?',s:'Failure response is the truest test of resilience.',opts:[{v:'A',l:'🔥 I get angry, then I rebuild'},{v:'B',l:'💔 I feel it deeply before I can move'},{v:'C',l:'🧠 I analyze what went wrong immediately'},{v:'D',l:'🌊 I let it pass — nothing is permanent'},{v:'E',l:'🔁 I replay it obsessively before releasing'}]},
+  {t:'What is your default mode when stressed?',s:'Stress behavior is the shadow personality emerging.',opts:[{v:'A',l:'💨 I escape — physically or mentally'},{v:'B',l:'🔒 I shut down and go quiet'},{v:'C',l:'⚡ I become hyper-productive'},{v:'D',l:'🗣️ I talk it out with someone safe'},{v:'E',l:'🎯 I make a plan and execute it'}]},
+  {t:'What is your most recurring dream theme?',s:'Dreams are the unconscious mind leaving notes for you.',opts:[{v:'A',l:'✈️ Flying or falling through vast space'},{v:'B',l:'🏃 Being chased and unable to escape'},{v:'C',l:'🏚️ Lost in an unknown place or house'},{v:'D',l:'👥 People from my past reappearing'},{v:'E',l:'🌊 Water — floods, drowning or swimming'}]},
+  {t:'Which quality do you most admire in others?',s:'What we admire in others lives dormant within us.',opts:[{v:'A',l:'💪 Raw courage — doing what terrifies them'},{v:'B',l:'🧠 Brilliant clarity of thought'},{v:'C',l:'❤️ Unconditional compassion'},{v:'D',l:'🎨 Fearless creative expression'},{v:'E',l:'⚖️ Unshakeable integrity'}]},
+  {t:'How do you feel about change?',s:'Change relationship is the pulse of adaptability.',opts:[{v:'A',l:'🚀 I chase it — stagnation feels like death'},{v:'B',l:'😰 I dread it — I need stability first'},{v:'C',l:'🌊 I flow with it — resistance wastes energy'},{v:'D',l:'🧩 I initiate it when I control the terms'},{v:'E',l:'⏳ I need time to grieve before embracing it'}]},
+  {t:'What is your dominant mode of intelligence?',s:'Intelligence type shapes how you perceive everything.',opts:[{v:'A',l:'🧠 Analytical — I think in systems and logic'},{v:'B',l:'❤️ Emotional — I feel my way to truth'},{v:'C',l:'🎨 Creative — I imagine what does not exist yet'},{v:'D',l:'🤝 Social — I read people with precision'},{v:'E',l:'🏃 Kinetic — I learn by doing, not thinking'}]},
+  {t:'When do you feel most misunderstood?',s:'The misunderstood space is where the true self lives.',opts:[{v:'A',l:'🤐 When I go quiet and people think I am cold'},{v:'B',l:'🔥 When my passion is mistaken for aggression'},{v:'C',l:'🧠 When my depth is taken as arrogance'},{v:'D',l:'😄 When my lightness is seen as shallow'},{v:'E',l:'🌀 When my complexity confuses people'}]},
+  {t:'What makes you genuinely angry?',s:'Anger is a compass pointing toward your deepest values.',opts:[{v:'A',l:'⚖️ Injustice — watching the wrong people suffer'},{v:'B',l:'🤥 Dishonesty — being lied to or deceived'},{v:'C',l:'🙈 Ignorance — willful refusal to understand'},{v:'D',l:'🚧 Being blocked from what I need to do'},{v:'E',l:'💔 Disloyalty — betrayal by those I trusted'}]},
+  {t:'What does success feel like to you?',s:'How you define success defines how you live.',opts:[{v:'A',l:'🏆 Achievement — reaching measurable goals'},{v:'B',l:'🕊️ Peace — waking up without dread'},{v:'C',l:'❤️ Love — surrounded by people I cherish'},{v:'D',l:'🌱 Growth — becoming more than I was'},{v:'E',l:'💡 Impact — knowing I changed something'}]},
+  {t:'How do you feel about vulnerability?',s:'Our relationship with vulnerability reveals emotional architecture.',opts:[{v:'A',l:'🔓 I embrace it — it is where connection lives'},{v:'B',l:'🛡️ I avoid it — it feels like weakness'},{v:'C',l:'🎭 I perform it selectively — on my terms'},{v:'D',l:'🌊 I feel it but rarely show it'},{v:'E',l:'📝 I express it through art or writing'}]},
+  {t:'What do you think is holding you back most right now?',s:'Named obstacles lose their power.',opts:[{v:'A',l:'😨 Fear of failure — what if it does not work'},{v:'B',l:'🪞 Fear of judgment — what will they think'},{v:'C',l:'🌀 Lack of clarity — I do not know what I want'},{v:'D',l:'⏰ Time — I am overwhelmed with obligations'},{v:'E',l:'💔 A past wound I have not fully healed'}]},
+  {t:'If you could master one thing instantly, what would it be?',s:'Instant mastery desire reveals the unlived life.',opts:[{v:'A',l:'🎵 A musical instrument or voice'},{v:'B',l:'🌍 Every language in the world'},{v:'C',l:'🧘 Complete stillness of mind'},{v:'D',l:'🤝 Understanding every person I meet'},{v:'E',l:'🎨 Creating beauty in any medium'}]},
+  {t:'What do you most often lie to yourself about?',s:'The self-deception we maintain is our greatest teacher.',opts:[{v:'A',l:'💪 That I am fine when I am not'},{v:'B',l:'⏳ That I will deal with it later'},{v:'C',l:'❤️ That I do not need anyone'},{v:'D',l:'🎯 That this path is the right one'},{v:'E',l:'🪞 That I have already done the inner work'}]},
+  {t:'Which word do you most want others to use to describe you?',s:'Desired reputation is the mirror of core identity.',opts:[{v:'A',l:'💡 Brilliant — they see my depth'},{v:'B',l:'❤️ Kind — they feel my warmth'},{v:'C',l:'🔥 Powerful — they feel my presence'},{v:'D',l:'🎨 Creative — inspired by what I make'},{v:'E',l:'🛡️ Trustworthy — I never waver'}]},
+  {t:'What is your complicated relationship with?',s:'Complications reveal your deepest unresolved tensions.',opts:[{v:'A',l:'👨‍👩‍👧 Family — love and friction in equal measure'},{v:'B',l:'💰 Money — need it, fear it, or chase it'},{v:'C',l:'⏳ Time — never enough, always slipping'},{v:'D',l:'🙋 Asking for help — I would rather not'},{v:'E',l:'🪞 My own reflection — I judge what I see'}]},
+  {t:'What do strangers usually notice about you first?',s:'First impressions are psychic snapshots of your energy.',opts:[{v:'A',l:'👁️ My eyes — they seem to hold something'},{v:'B',l:'😄 My smile — warm and instantly present'},{v:'C',l:'💪 My energy — I fill a room'},{v:'D',l:'🤐 My quiet — I observe before I speak'},{v:'E',l:'🎭 My uniqueness — I stand out visually'}]},
+  {t:'What do you believe people fundamentally want?',s:'What we think others need reveals our own deepest want.',opts:[{v:'A',l:'❤️ To be truly loved and accepted'},{v:'B',l:'🔓 To be free from constraint'},{v:'C',l:'🏆 To be respected and recognized'},{v:'D',l:'🔐 To feel safe and secure'},{v:'E',l:'🎯 To have purpose and direction'}]},
+  {t:'What would people be surprised to know about you?',s:'The hidden layer is often the most real.',opts:[{v:'A',l:'🎭 How sensitive I actually am'},{v:'B',l:'🧠 How strategic my thinking really is'},{v:'C',l:'🌊 How much I long for deep connection'},{v:'D',l:'🔥 How intensely ambitious I secretly am'},{v:'E',l:'🕊️ How much I value peace over winning'}]},
+  {t:'What is your first thought when you wake up?',s:'The morning mind reveals your deepest preoccupation.',opts:[{v:'A',l:'📱 What notifications and messages await me'},{v:'B',l:'📋 What I need to accomplish today'},{v:'C',l:'😴 How much I wish I could keep sleeping'},{v:'D',l:'💭 A thought or idea that came in dreams'},{v:'E',l:'❤️ Someone I love or a feeling from yesterday'}]},
+  {t:'How do you process difficult emotions?',s:'Emotional processing reveals the depth of your inner world.',opts:[{v:'A',l:'🏃 I move — exercise, walk, escape'},{v:'B',l:'📝 I write or journal until it makes sense'},{v:'C',l:'🗣️ I talk to someone I trust completely'},{v:'D',l:'🎵 I lose myself in music or art'},{v:'E',l:'🧊 I bury it and wait for it to pass'}]},
+  {t:'What is the most important thing to teach a child?',s:'What we wish to pass on reveals what we believe most deeply.',opts:[{v:'A',l:'💪 Resilience — how to get back up always'},{v:'B',l:'❤️ Compassion — feel what others feel'},{v:'C',l:'🧠 Curiosity — always ask why'},{v:'D',l:'🔓 Courage — do it afraid'},{v:'E',l:'⚖️ Integrity — be the same person always'}]},
+];
+
+/* ══════════════════════════════════════
+   Build Session
+══════════════════════════════════════ */
+const SLABELS=['Identity','Origin','Psyche','Shadow','Energy','Core','Vision'];
+function pick5(){
+  return [...BANK].sort(()=>Math.random()-.5).slice(0,5).map((q,i)=>({
+    id:'q'+(i+3),step:'0'+(i+3)+' — '+SLABELS[i+2],
+    title:q.t,sub:q.s,type:'choice',opts:q.opts
+  }));
+}
+function buildSession(){
+  return [
+    {id:'name',step:'01 — Identity',title:'What is your full name?',sub:'This anchors your reading to your personal essence.',type:'text',ph:'Your name...'},
+    {id:'bday',step:'02 — Origin',title:'When were you born?',sub:'Your birth date carries patterns that shape your soul.',type:'date'},
+    ...pick5()
+  ];
+}
+
+/* ══════════════════════════════════════
+   State
+══════════════════════════════════════ */
+let session=buildSession(),step=0,answers={};
+
+/* ══════════════════════════════════════
+   Calendar state
+══════════════════════════════════════ */
+const ML=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const WD=['Su','Mo','Tu','We','Th','Fr','Sa'];
+let calOpen=false,calY=2000,calM=0,calMoSel=false,calYrSel=false;
+function fmtDate(iso){if(!iso)return'';const[y,m,d]=iso.split('-');return ML[+m-1]+' '+(+d)+', '+y;}
+
+/* ══════════════════════════════════════
+   Progress Dots
+══════════════════════════════════════ */
+function renderDots(){
+  const el=document.getElementById('progDots');
+  el.innerHTML=session.map((_,i)=>`<div class="pdot ${i<step?'done':i===step?'active':''}"></div>`).join('');
+}
+
+/* ══════════════════════════════════════
+   RENDER
+══════════════════════════════════════ */
+function render(){
+  const q=session[step],tot=session.length;
+  const pct=Math.round(((step+1)/tot)*100);
+  document.getElementById('progLabel').textContent='Step '+(step+1)+' of '+tot;
+  document.getElementById('progPct').textContent=pct+'%';
+  document.getElementById('progFill').style.width=pct+'%';
+  renderDots();
+  document.getElementById('btnBack').style.display=step===0?'none':'';
+  const isLast=step===tot-1;
+  const bn=document.getElementById('btnNext');
+  bn.textContent=isLast?'✿ Reveal My Soul':'Continue →';
+  bn.className='btn '+(isLast?'btn-generate':'btn-next');
+  document.getElementById('qStep').textContent=q.step;
+  document.getElementById('qTitle').textContent=q.title;
+  document.getElementById('qSub').textContent=q.sub;
+  document.getElementById('errMsg').className='err';
+  buildInput(q);
+  const c=document.getElementById('qContent');
+  c.style.animation='none';void c.offsetHeight;
+  c.style.animation='bloom-in 0.4s ease both';
+}
+
+/* ══════════════════════════════════════
+   BUILD INPUT — pure DOM API only
+══════════════════════════════════════ */
+function buildInput(q){
+  const zone=document.getElementById('inputZone');
+  while(zone.firstChild)zone.removeChild(zone.firstChild);
+
+  if(q.type==='text'){
+    const inp=document.createElement('input');
+    inp.type='text';
+    inp.className='text-field';
+    inp.placeholder=q.ph||'Type your answer...';
+    inp.value=answers[q.id]||'';
+    inp.spellcheck=false;
+    inp.setAttribute('autocomplete','off');
+    inp.addEventListener('input',function(){
+      answers[q.id]=this.value;
+      document.getElementById('errMsg').className='err';
+    });
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')goNext();});
+    zone.appendChild(inp);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{try{inp.focus();}catch(e){}}));
+
+  }else if(q.type==='date'){
+    buildCalendar(q,zone);
+
+  }else if(q.type==='choice'){
+    const wrap=document.createElement('div');
+    wrap.className='choices';
+    q.opts.forEach(o=>{
+      const row=document.createElement('div');
+      row.className='choice'+(answers[q.id]===o.v?' sel':'');
+      const radio=document.createElement('div');radio.className='choice-radio';
+      const lbl=document.createElement('div');lbl.className='choice-text';lbl.textContent=o.l;
+      row.appendChild(radio);row.appendChild(lbl);
+      row.addEventListener('click',function(){
+        answers[q.id]=o.v;
+        document.getElementById('errMsg').className='err';
+        wrap.querySelectorAll('.choice').forEach(r=>r.classList.remove('sel'));
+        row.classList.add('sel');
+      });
+      wrap.appendChild(row);
+    });
+    zone.appendChild(wrap);
+  }
+}
+
+/* ══════════════════════════════════════
+   CALENDAR
+══════════════════════════════════════ */
+function buildCalendar(q,zone){
+  if(answers[q.id]){const[y,m]=answers[q.id].split('-');calY=+y;calM=+m-1;}
+  else{calY=new Date().getFullYear()-20;calM=new Date().getMonth();}
+  calOpen=false;calMoSel=false;calYrSel=false;
+
+  const wrap=document.createElement('div');
+  const trigger=document.createElement('div');
+  trigger.className='cal-trigger';
+
+  const txt=document.createElement('span');
+  txt.className='cal-trigger-text'+(answers[q.id]?' has-val':'');
+  txt.textContent=answers[q.id]?fmtDate(answers[q.id]):'Select your birth date...';
+
+  const chev=document.createElement('span');
+  chev.className='cal-chevron';chev.textContent='▾';
+
+  trigger.appendChild(txt);trigger.appendChild(chev);
+
+  const popup=document.createElement('div');
+  popup.style.display='none';
+
+  trigger.addEventListener('click',()=>{
+    calOpen=!calOpen;
+    trigger.classList.toggle('open',calOpen);
+    chev.style.transform=calOpen?'rotate(180deg)':'';
+    if(calOpen){popup.className='cal-popup';renderCal(popup,q,txt,trigger,'');popup.style.display='';}
+    else popup.style.display='none';
+  });
+
+  wrap.appendChild(trigger);wrap.appendChild(popup);zone.appendChild(wrap);
+}
+
+function renderCal(popup,q,trigTxt,trigEl,dir){
+  popup.innerHTML='';
+  const today=new Date(),todayISO=today.toISOString().split('T')[0],selISO=answers[q.id]||'';
+  const yr=calY,mo=calM;
+
+  const nav=document.createElement('div');nav.className='cal-nav';
+  const prev=document.createElement('button');prev.className='cal-nav-btn';prev.textContent='‹';
+  prev.onclick=()=>{calM--;if(calM<0){calM=11;calY--;}calMoSel=false;calYrSel=false;renderCal(popup,q,trigTxt,trigEl,'sr');};
+  const next=document.createElement('button');next.className='cal-nav-btn';next.textContent='›';
+  next.onclick=()=>{calM++;if(calM>11){calM=0;calY++;}calMoSel=false;calYrSel=false;renderCal(popup,q,trigTxt,trigEl,'sl');};
+  const ttl=document.createElement('div');ttl.className='cal-nav-title';
+  const moS=document.createElement('span');moS.className='cal-nav-mo'+(calMoSel?' on':'');moS.textContent=MS[mo];
+  moS.onclick=()=>{calMoSel=!calMoSel;calYrSel=false;renderCal(popup,q,trigTxt,trigEl,'');};
+  const yrS=document.createElement('span');yrS.className='cal-nav-yr'+(calYrSel?' on':'');yrS.textContent=yr;
+  yrS.onclick=()=>{calYrSel=!calYrSel;calMoSel=false;renderCal(popup,q,trigTxt,trigEl,'');};
+  ttl.appendChild(moS);ttl.appendChild(yrS);
+  nav.appendChild(prev);nav.appendChild(ttl);nav.appendChild(next);
+  popup.appendChild(nav);
+
+  if(calMoSel||calYrSel){
+    const sw=document.createElement('div');sw.className='cal-sel-wrap';
+    if(calMoSel){
+      const col=document.createElement('div');col.className='cal-sel-col';
+      ML.forEach((mn,i)=>{const it=document.createElement('div');it.className='cal-sel-item'+(i===mo?' cur':'');it.textContent=mn;it.onclick=()=>{calM=i;calMoSel=false;renderCal(popup,q,trigTxt,trigEl,'');};col.appendChild(it);});
+      sw.appendChild(col);
+    }
+    if(calYrSel){
+      const col=document.createElement('div');col.className='cal-sel-col';
+      for(let y=today.getFullYear();y>=1930;y--){const it=document.createElement('div');it.className='cal-sel-item'+(y===yr?' cur':'');it.textContent=y;it.onclick=()=>{calY=y;calYrSel=false;renderCal(popup,q,trigTxt,trigEl,'');};col.appendChild(it);}
+      sw.appendChild(col);
+      setTimeout(()=>{const cur=col.querySelector('.cur');if(cur)cur.scrollIntoView({block:'center'});},40);
+    }
+    popup.appendChild(sw);return;
+  }
+
+  const grid=document.createElement('div');grid.className='cal-grid';
+  const wdRow=document.createElement('div');wdRow.className='cal-wdays';
+  WD.forEach(w=>{const d=document.createElement('div');d.className='cal-wday';d.textContent=w;wdRow.appendChild(d);});
+  grid.appendChild(wdRow);
+
+  const days=document.createElement('div');days.className='cal-days'+(dir?' '+dir:'');
+  const fd=new Date(yr,mo,1).getDay(),dm=new Date(yr,mo+1,0).getDate();
+  for(let i=0;i<fd;i++){const e=document.createElement('div');e.className='cal-day emp';days.appendChild(e);}
+  for(let d=1;d<=dm;d++){
+    const iso=yr+'-'+String(mo+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const fut=iso>todayISO,tod=iso===todayISO,sel=iso===selISO;
+    const cell=document.createElement('div');
+    cell.className='cal-day'+(fut?' dis':'')+(tod?' tod':'')+(sel?' sel':'');
+    cell.textContent=d;
+    if(!fut){cell.onclick=()=>{answers[q.id]=iso;trigTxt.textContent=fmtDate(iso);trigTxt.classList.add('has-val');document.getElementById('errMsg').className='err';renderCal(popup,q,trigTxt,trigEl,'');setTimeout(()=>{calOpen=false;trigEl.classList.remove('open');const ch=trigEl.querySelector('.cal-chevron');if(ch)ch.style.transform='';popup.style.display='none';},280);};}
+    days.appendChild(cell);
+  }
+  grid.appendChild(days);popup.appendChild(grid);
+}
+
+/* ══════════════════════════════════════
+   Validate
+══════════════════════════════════════ */
+function validate(){
+  const v=answers[session[step].id];
+  if(!v||String(v).trim()===''){document.getElementById('errMsg').className='err show';return false;}
+  return true;
+}
+function goNext(){if(!validate())return;if(step<session.length-1){step++;render();}else generate();}
+function goBack(){if(step>0){step--;render();}}
+
+/* ══════════════════════════════════════
+   Archetypes
+══════════════════════════════════════ */
+const ARCHS=[
+  {name:'The Tidal Sage',     icon:'🌊',tag:'Deep, fluid, and ancient — you carry the ocean within you.',         traits:[80,65,45,90,70]},
+  {name:'The Blooming Dreamer',icon:'🌸',tag:'You see the world through petals — beauty is your greatest truth.',  traits:[75,55,70,92,65]},
+  {name:'The Star Wanderer',  icon:'✨',tag:'You were born between worlds, navigating by inner light.',            traits:[70,60,88,68,78]},
+  {name:'The Rose Sovereign', icon:'🌹',tag:'You hold your heart with royal care — and give it rarely.',           traits:[60,88,55,75,85]},
+  {name:'The Quiet Alchemist',icon:'🔮',tag:'In solitude you turn raw experience into pure gold.',               traits:[55,65,92,75,82]},
+  {name:'The Empath Architect',icon:'💜',tag:'You feel the blueprint of others before they see it themselves.',   traits:[87,58,55,88,68]},
+  {name:'The Burning Compass', icon:'🔥',tag:'You sacrifice freely because you know exactly where north is.',     traits:[80,78,62,65,90]},
+  {name:'The Moon Mirror',    icon:'🌙',tag:'You reflect what others cannot see in themselves, effortlessly.',    traits:[78,62,72,88,60]},
+  {name:'The Velvet Storm',   icon:'🌷',tag:'Soft on the surface, a tempest within — you are the rarest kind.',   traits:[72,80,65,70,88]},
+  {name:'The Garden Oracle',  icon:'🌺',tag:'You grow wherever planted, and bloom in the most unlikely seasons.',  traits:[65,70,78,85,72]},
+];
+function getArchetype(){
+  const cqs=session.slice(2),freq={A:0,B:0,C:0,D:0,E:0};
+  cqs.forEach(q=>{const v=answers[q.id];if(v)freq[v]++;});
+  const top=Object.keys(freq).sort((a,b)=>freq[b]-freq[a])[0];
+  const idx={A:0,B:1,C:2,D:3,E:4}[top]||0;
+  return ARCHS[idx%ARCHS.length];
+}
+function getInsights(arch){
+  const birth=new Date(answers.bday),age=new Date().getFullYear()-birth.getFullYear();
+  const season=['Winter','Spring','Summer','Autumn'][Math.floor((birth.getMonth()/12)*4)];
+  return[
+    {title:'Your Core Essence',text:`As a ${arch.name}, your primary motivator is not conventional success — it is the relentless pull toward authentic expression. This drive is both your greatest gift and your deepest challenge.`},
+    {title:`Born in ${season}`,text:`${season}-born souls carry a particular quality of perception. At ${age}, you are in a crucial phase of inner consolidation — old patterns being shed, new architectures quietly blooming.`},
+    {title:'Shadow & Light',text:`Your responses reveal a sophisticated interior life. What you conceal is often what most needs light. Your deepest growth lies in tenderly embracing the very thing you most guard against.`},
+    {title:'Love Language',text:`You form deep bonds but on your own terms and timeline. You need space to feel before you can fully give. Those who hold this patience will discover the most devoted heart they have ever known.`},
+  ];
+}
+
+/* ══════════════════════════════════════
+   Generate & Email
+══════════════════════════════════════ */
+async function generate(){
+  document.getElementById('qContent').style.display='none';
+  document.getElementById('loadWrap').classList.add('show');
+  document.getElementById('progressWrap').style.opacity='0.4';
+
+  const arch=getArchetype(),insights=getInsights(arch);
+  const cqs=session.slice(2);
+  const birth=new Date(answers.bday);
+  const birthStr=birth.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+
+  const lines=[
+    '✿ ─────────────────────────────── ✿',
+    '     SOUL BLOOM — Profile Report     ',
+    '✿ ─────────────────────────────── ✿',
+    '',
+    '👤  NAME         : '+answers.name,
+    '🎂  DATE OF BIRTH: '+birthStr,
+    '',
+    '✿ ─────────────────────────────── ✿',
+    '       QUESTIONS & ANSWERS           ',
+    '✿ ─────────────────────────────── ✿',
+    '',
+  ];
+  cqs.forEach((q,i)=>{
+    const chosen=q.opts.find(o=>o.v===answers[q.id]);
+    lines.push('Q'+(i+3)+': '+q.title);
+    lines.push('→   '+(chosen?chosen.l:'-'));
+    lines.push('');
+  });
+  lines.push('✿ ─────────────────────────────── ✿');
+  lines.push('🌸  ARCHETYPE    : '+arch.name);
+  lines.push('⏰  SUBMITTED    : '+new Date().toLocaleString());
+  lines.push('✿ ─────────────────────────────── ✿');
+
+  const ca=cqs.map(q=>{const c=q.opts.find(o=>o.v===answers[q.id]);return{q:q.title,a:c?c.l:'-'};});
+
+  emailjs.send(SVC,TMPL,{
+    user_name:answers.name,birth_date:birthStr,
+    q3_question:ca[0]?.q||'',q3_answer:ca[0]?.a||'',
+    q4_question:ca[1]?.q||'',q4_answer:ca[1]?.a||'',
+    q5_question:ca[2]?.q||'',q5_answer:ca[2]?.a||'',
+    q6_question:ca[3]?.q||'',q6_answer:ca[3]?.a||'',
+    q7_question:ca[4]?.q||'',q7_answer:ca[4]?.a||'',
+    archetype:arch.name,full_details:lines.join('\n'),
+    submission_time:new Date().toLocaleString(),
+  }).catch(()=>{});
+
+  await new Promise(r=>setTimeout(r,3200));
+
+  document.getElementById('qCard').style.display='none';
+  document.getElementById('progressWrap').style.display='none';
+  const rw=document.getElementById('resultWrap');
+  rw.classList.add('show');
+  rw.style.animation='bloom-in 0.7s ease both';
+  document.getElementById('rIcon').textContent=arch.icon;
+  document.getElementById('rName').textContent=arch.name;
+  document.getElementById('rTag').textContent=arch.tag;
+
+  const TN=['Intuition','Ambition','Intellect','Empathy','Resilience'];
+  document.getElementById('traitBars').innerHTML=arch.traits.map((v,i)=>`
+    <div class="trait-item">
+      <div class="trait-header"><span>${TN[i]}</span><span>${v}%</span></div>
+      <div class="trait-track"><div class="trait-fill" data-v="${v}"></div></div>
+    </div>`).join('');
+
+  document.getElementById('insights').innerHTML=insights.map((ins,i)=>`
+    <div class="insight" style="animation:bloom-in 0.5s ${0.1*i}s ease both">
+      <h4>${ins.title}</h4><p>${ins.text}</p>
+    </div>`).join('');
+
+  setTimeout(()=>{document.querySelectorAll('.trait-fill').forEach(el=>{el.style.width=el.dataset.v+'%';});},400);
+  rw.scrollIntoView({behavior:'smooth'});
+}
+
+/* ══════════════════════════════════════
+   Restart
+══════════════════════════════════════ */
+function restart(){
+  session=buildSession();step=0;answers={};calOpen=false;
+  document.getElementById('qCard').style.display='';
+  document.getElementById('qContent').style.display='';
+  document.getElementById('loadWrap').classList.remove('show');
+  document.getElementById('progressWrap').style.display='';
+  document.getElementById('progressWrap').style.opacity='1';
+  document.getElementById('resultWrap').classList.remove('show');
+  render();window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ══════════════════════════════════════
+   Init
+══════════════════════════════════════ */
+render();
+</script>
+</body>
+</html>
